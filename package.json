@@ -4,6 +4,7 @@
   "private": true,
   "description": "Terminal-first voice UI around the pi coding agent",
   "type": "module",
+  "keywords": ["pi-package"],
   "scripts": {
     "dev": "tsx src/index.ts",
     "build": "esbuild src/index.ts --bundle --platform=node --format=esm --target=node22 --packages=external --outfile=dist/index.js",
@@ -17,5 +18,13 @@
     "esbuild": "^0.28.2",
     "tsx": "^4.20.5",
     "typescript": "^5.9.3"
+  },
+  "peerDependencies": {
+    "@earendil-works/pi-coding-agent": "*",
+    "typebox": "*"
+  },
+  "pi": {
+    "extensions": ["./.pi/extensions"],
+    "skills": ["./.pi/skills"]
   }
 }

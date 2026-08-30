@@ -2,6 +2,37 @@
 
 Terminal-first voice UI around Pi for Termux.
 
+## Pi package: JamAI session guidance v1
+
+This repository now also works as a **pi package installable by URL**.
+
+Install from git/url:
+
+```bash
+pi install https://github.com/Gerico1007/assembly-pi
+```
+
+Or for one-run testing:
+
+```bash
+pi -e https://github.com/Gerico1007/assembly-pi
+```
+
+Bundled pi resources:
+- `.pi/extensions/jamai-session-guide.ts`
+- `.pi/skills/jamai-session-v1/SKILL.md`
+
+What the first extension does:
+- detects likely JamAI composition context from the live cwd or prompt
+- injects JamAI session guidance for composition-first behavior
+- adds `jamai_workspace_probe` so the agent can inspect a live music workspace before planning
+- adds `/jamai-paths` to inspect probable JamAI roots manually
+
+Android deployment note:
+- the extension prefers `JAMAI_STUDIO_ROOT`
+- otherwise it probes `~/gmtermux`, `~/salix/repos/gmtermux`, then `/studio/jamai`
+- this is intended to adapt to Abies/Termux layouts instead of assuming desktop paths
+
 ## Groq voice transcription setup
 
 Voice transcription now uses Groq Whisper instead of Android `termux-speech-to-text`.
