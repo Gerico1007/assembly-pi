@@ -32,6 +32,33 @@ Android deployment note:
 - the extension prefers `JAMAI_STUDIO_ROOT`
 - otherwise it probes `~/gmtermux`, `~/salix/repos/gmtermux`, then `/studio/jamai`
 - this is intended to adapt to Abies/Termux layouts instead of assuming desktop paths
+- see `docs/tailscale-device-setup.md` for a repeatable per-device setup
+
+## Any Tailscale device setup
+
+If this should work on any Termux node in the tailnet, use this order:
+
+1. install Termux prerequisites (`git`, `nodejs`, `tmux`, `termux-api`)
+2. clone `assembly-pi`
+3. if the extension needs G.Music portal/workspace context, also clone [`gmtermux`](https://github.com/Gerico1007/gmtermux)
+4. set `JAMAI_STUDIO_ROOT` to the live workspace root
+5. install the pi package from URL or local path
+
+Quick path:
+
+```bash
+pkg install -y git nodejs
+cd ~
+git clone https://github.com/Gerico1007/assembly-pi
+git clone https://github.com/Gerico1007/gmtermux
+mkdir -p ~/.config/assembly-pi
+printf 'JAMAI_STUDIO_ROOT=%s\n' "$HOME/gmtermux" >> ~/.config/assembly-pi/env
+cd ~/assembly-pi
+npm install
+pi install https://github.com/Gerico1007/assembly-pi
+```
+
+For the full device recipe, see `docs/tailscale-device-setup.md`.
 
 ## Groq voice transcription setup
 
