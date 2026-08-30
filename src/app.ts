@@ -47,8 +47,11 @@ export class VoiceApp {
   private readonly tts = new TermuxTtsProvider();
   private readonly pi: PiSdkTransport;
 
-  constructor(private readonly cwd: string) {
-    this.pi = new PiSdkTransport(cwd);
+  constructor(
+    private readonly cwd: string,
+    initialSession?: string,
+  ) {
+    this.pi = new PiSdkTransport(cwd, initialSession);
   }
 
   async start(): Promise<void> {
@@ -88,6 +91,14 @@ export class VoiceApp {
   private pushHistory(tag: string, message: string): void {
     this.history.push(`${nowStamp()} ${tag}: ${message}`);
     this.history = this.history.slice(-6);
+  }
+
+  private async sendStatusToGui(message: string): Promise<void> {
+    try {
+      await this.pi.sendCommand(message);
+    } catch {
+      // ignore GUI status failures
+    }
   }
 
   private fail(message: string): void {
@@ -294,8 +305,10 @@ export class VoiceApp {
       const path = await generateSessionVisualization(info.sessionFile);
       this.transcript = "Session visualization";
       this.response = `Visualization ready:\n${path}\n\nOpen it from the GUI with OPEN VISUALIZATION.`;
+      this.pushHistory("html", `visualization generated: ${path}`);
       this.pushHistory("html", "session visualization ready");
       this.setState("ANSWER_READY", "HTML visualization ready.");
+      await this.sendStatusToGui(`VISUALIZATION_READY\t${path}`);
     } catch (err) {
       this.fail(`Visualization failed: ${errorMessage(err)}`);
     }
