@@ -213,5 +213,6 @@ export async function generateSessionVisualization(sessionFile: string, outputPa
   const parsed = parseSession(content);
   await mkdir(dirname(outputPath), { recursive: true });
   await writeFile(outputPath, renderHtml(sessionFile, outputPath, parsed), "utf8");
+  await writeFile(join(dirname(outputPath), ".last-visualization-path"), outputPath + "\n", "utf8");
   return outputPath;
 }
