@@ -93,14 +93,6 @@ export class VoiceApp {
     this.history = this.history.slice(-6);
   }
 
-  private async sendStatusToGui(message: string): Promise<void> {
-    try {
-      await this.pi.sendCommand(message);
-    } catch {
-      // ignore GUI status failures
-    }
-  }
-
   private fail(message: string): void {
     this.error = message;
     this.state = "ERROR";
@@ -308,7 +300,6 @@ export class VoiceApp {
       this.pushHistory("html", `visualization generated: ${path}`);
       this.pushHistory("html", "session visualization ready");
       this.setState("ANSWER_READY", "HTML visualization ready.");
-      await this.sendStatusToGui(`VISUALIZATION_READY\t${path}`);
     } catch (err) {
       this.fail(`Visualization failed: ${errorMessage(err)}`);
     }
